@@ -67,8 +67,18 @@ scene("game", () => {
 	onUpdate(() => {
 		camPos(vec2(player.pos.x, player.pos.y));
 		// Optional slight zoom
-		camScale(1.2);
+		camScale(1.15);
 	});
+
+	// HUD: on-screen subtle instructions
+	add([
+		text("Move: A/D or ← →   •   Jump: W / ↑ / Space", { size: 18 }),
+		pos(24, 18),
+		layer("ui"),
+		origin("topleft"),
+		color(rgb(220, 220, 220)),
+		{ isHud: true },
+	]);
 
 	// Movement
 	onKeyDown("left", () => {
@@ -108,14 +118,27 @@ scene("game", () => {
 });
 
 scene("win", () => {
+	// Dim background panel
 	add([
-		text("You win!\nPress R to restart", {
-			size: 32,
-			align: "center",
-		}),
-		anchor("center"),
-		pos(center()),
-		color(rgb(255, 255, 255)),
+		rect(width(), height()),
+		pos(0, 0),
+		color(rgb(6, 8, 10)),
+		opacity(0.7),
+		"overlay",
+	]);
+
+	add([
+		text("You win!", { size: 48, width: 600, align: "center" }),
+		pos(center().x, center().y - 40),
+		origin("center"),
+		color(rgb(170, 255, 170)),
+	]);
+
+	add([
+		text("Great job — press R to play again", { size: 20, width: 600, align: "center" }),
+		pos(center().x, center().y + 30),
+		origin("center"),
+		color(rgb(220, 220, 220)),
 	]);
 
 	onKeyPress("r", () => go("game"));
